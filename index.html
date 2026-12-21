@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anatomia 3D · Explorador do corpo humano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="hs"></div>
+
+<div class="brand">Anatomia <span>3D</span></div>
+
+<aside class="glass layers">
+  <h6>CAMADAS</h6>
+  <button data-l="org" class="on"><i style="--c:#ff5c93"></i>Órgãos internos</button>
+  <button data-l="mus"><i style="--c:#ff7b6b"></i>Sistema muscular</button>
+  <button data-l="ske"><i style="--c:#d7e6ff"></i>Sistema esquelético</button>
+  <button data-l="cir"><i style="--c:#4da3ff"></i>Sistema circulatório</button>
+</aside>
+
+<div class="status"><b></b><span id="st"></span></div>
+
+<section class="right">
+  <div class="glass card intro">
+    <h6>COMECE POR AQUI</h6>
+    <h1 class="big">Toque em um ponto luminoso</h1>
+    <p>Cada ponto revela uma região do corpo: a câmera se aproxima, o órgão ganha destaque e você descobre para que ele serve.</p>
+    <h6>REGIÕES EXPLORÁVEIS</h6>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="glass card detail" id="det" hidden></div>
+</section>
+
+<button id="back" hidden>Voltar ao corpo inteiro</button>
+<p class="hint">Mova o mouse para girar a câmera · Esc volta à visão geral</p>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

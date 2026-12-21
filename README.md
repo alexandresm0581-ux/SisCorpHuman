@@ -1,49 +1,70 @@
 # Anatomia 3D · Explorador do corpo humano
 
-Explorador interativo do corpo humano em 3D, direto no navegador. Toque em um ponto luminoso para aproximar a câmera, destacar um órgão e descobrir para que ele serve.
+Explorador interativo do corpo humano em 3D, direto no navegador. Escolha uma camada, toque em um ponto luminoso e descubra para que serve cada região do corpo.
 
 Feito com HTML, CSS, JavaScript puro e Three.js — sem build, sem instalação complicada.
 
-## ✨ O que dá para explorar
+## ✨ Como funciona
 
-**10 regiões exploráveis:**
+1. **Escolha uma camada** no menu da esquerda
+2. O quadro da direita mostra **só os elementos daquela camada**
+3. **Toque em um ponto luminoso** no corpo ou em um botão do quadro da direita
+4. A câmera se aproxima e abre o quadro de detalhes com estatísticas, função, estruturas e curiosidade
+5. Clique em **Voltar ao corpo inteiro** ou aperte **Esc** para voltar
 
-| Região | Sistema |
-| --- | --- |
-| Cérebro | Sistema nervoso |
-| Pulmões | Sistema respiratório |
-| Coração | Sistema circulatório |
-| Fígado | Sistema digestório |
-| Estômago | Sistema digestório |
-| Rins | Sistema urinário |
-| Intestinos | Sistema digestório |
-| Músculos | Sistema muscular |
-| Esqueleto | Sistema esquelético |
-| Sistema circulatório | Sistema circulatório |
+> Cada camada tem seu próprio quadro. Os elementos só aparecem quando a camada é clicada. Nada fica misturado.
 
-Para cada região você vê:
+## 🧅 As 4 camadas e seus elementos
+
+### 1. Órgãos Internos — 7 elementos
+- Cérebro
+- Pulmões
+- Coração
+- Fígado
+- Estômago
+- Rins
+- Intestinos
+
+### 2. Sistema Muscular — 6 elementos
+- Músculos (visão geral)
+- Bíceps e Tríceps
+- Peitoral
+- Quadríceps
+- Glúteo Máximo
+- Diafragma
+
+### 3. Sistema Esquelético — 6 elementos
+- Esqueleto (visão geral)
+- Crânio
+- Coluna Vertebral
+- Caixa Torácica
+- Pelve
+- Fêmur
+
+### 4. Sistema Circulatório — 5 elementos
+- Aorta
+- Artérias
+- Veias
+- Capilares
+- Sangue
+
+**Total: 24 pontos exploráveis.**
+
+## 📋 O que mostra cada detalhe
+
+Ao clicar em um elemento, o quadro da direita mostra:
+
 - 2 estatísticas rápidas (ex: batimentos por dia, quantidade de neurônios)
 - Função principal explicada de forma simples
 - Estruturas em destaque
 - Curiosidade "Você sabia?"
 
-## 🧅 Camadas
-
-Você pode alternar a visualização entre 4 camadas:
-
-- **Órgãos internos**
-- **Sistema muscular**
-- **Sistema esquelético**
-- **Sistema circulatório**
-
-Ao trocar de camada, os outros sistemas ficam semitransparentes para dar destaque ao que você escolheu.
-
 ## 🎮 Como usar
 
-1. Abra a aplicação
-2. **Mova o mouse** para girar levemente a câmera
-3. **Toque em um ponto luminoso** ou em um chip no painel da direita para focar em um órgão
-4. Clique em **Voltar ao corpo inteiro** ou aperte **Esc** para voltar à visão geral
+- **Mova o mouse** para girar levemente a câmera
+- **Clique em uma camada** para trocar de sistema
+- **Clique em um ponto luminoso** ou em um botão do quadro da direita para focar
+- **Esc** ou **Voltar ao corpo inteiro** volta para a visão geral
 
 Funciona no celular também: o layout se adapta e a câmera se afasta automaticamente para caber o corpo inteiro na tela.
 
@@ -53,52 +74,70 @@ Funciona no celular também: o layout se adapta e a câmera se afasta automatica
 
 ```bash
 python server.py
-
 ```
 
-- Isso vai abrir automaticamente: http://localhost:8000
+Isso vai abrir automaticamente: http://localhost:8000
 
-- Para parar o servidor, aperte Ctrl + C no terminal.
-
-- (((ATENÇÃO))): ⚠️ Não abra o index.html direto com duplo clique. O navegador pode bloquear o carregamento do app.js por causa de CORS. Use sempre um servidor local.
+Para parar o servidor, aperte Ctrl + C no terminal.
 
 
-🗂️ Estrutura do projeto:
+Com qualquer servidor estático:
 
+```
+ python -m http.server 8000
+```
+
+Depois abra http://localhost:8000 no navegador.
+
+
+⚠️ Não abra o index.html direto com duplo clique. O navegador pode bloquear o carregamento do app.js por causa de CORS. Use sempre um servidor local.
+
+🗂️ Estrutura do projeto
+
+```
 .
 ├── index.html   # Estrutura da página, painéis e botões
 ├── style.css    # Visual, glassmorphism, responsivo
-├── app.js       # Dados dos órgãos + cena 3D com Three.js
+├── app.js       # Dados dos 24 elementos + cena 3D com Three.js + filtro por camada
 ├── server.py    # Servidor local em Python (abre o navegador sozinho)
 └── README.md    # Este arquivo
 
+```
+
 🛠️ Tecnologias
 
-- Three.js r128 (via CDN) — renderização 3D
-- HTML / CSS / JavaScript puros — sem framework
-- Python — apenas para servir os arquivos localmente
+- Three.js r128 (via CDN) — renderização 3D;
+- HTML / CSS / JavaScript puros — sem framework;
+- Python — apenas para servir os arquivos localmente.
+
 
 🎨 Como personalizar
 
-Adicionar / editar um órgão:
-Edite o array ORG no início do app.js. Cada órgão tem:
-
 ```
 {
-  id: 'coracao',
-  nome: 'Coração',
-  cor: '#f43f8e',
+  id: 'aorta',
+  nome: 'Aorta',
+  cor: '#ff3b5c',
   sis: 'Sistema circulatório',
-  pos: [.09, .82, .24], // posição do ponto luminoso
-  s1: ['≈ 100 mil', 'batimentos por dia'],
-  s2: ['60 a 100', 'batimentos por minuto'],
+  layer: 'cir', // org | mus | ske | cir
+  lado: 'r', // r = etiqueta à direita, l = à esquerda
+  pos: [.18, 1.05, .22], // posição do ponto luminoso
+  foco: [.08, 1.0, .05], // onde a câmera vai focar
+  dist: 2.4, // distância da câmera
+  s1: ['Maior', 'artéria do corpo'],
+  s2: ['≈ 2,5 cm', 'de diâmetro'],
   fn: 'Texto da função principal...',
-  est: ['4 câmaras', 'Válvulas cardíacas'],
+  est: ['Aorta ascendente', 'Arco aórtico'],
   curi: 'Curiosidade...'
 }
+
 ```
 
-Mudar cores / layout:
+O ponto luminoso, o botão no quadro da direita e o quadro de 
+detalhe são criados automaticamente a partir desse objeto.
+
+Mudar cores / layout
+
 Tudo está em style.css, nas variáveis em :root:
 
 ```
@@ -111,7 +150,3 @@ Tudo está em style.css, nas variáveis em :root:
 - Chrome, Edge, Firefox e Safari modernos;
 - Desktop e mobile;
 - Não precisa de internet, exceto para carregar o Three.js e a fonte Inter via CDN na primeira vez.
-
-
-
-
